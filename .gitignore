@@ -153,3 +153,5 @@ yarn.lock
 pnpm-lock.yaml
 .idea
 .firebaserc
+.firebaserc.local
+src/services/firebaseConfigs.local.ts

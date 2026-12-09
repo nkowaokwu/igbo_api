@@ -1,4 +1,13 @@
-interface FirebaseConfig {
+// Example Firebase configuration.
+//
+// Copy this file to `firebaseConfigs.local.ts` and fill in the values for your
+// own Firebase project (see .github/FIREBASE_CONFIG.md). The local file is
+// gitignored, so your project IDs and keys never end up in a commit.
+//
+// `firebaseConfigs.local.ts` is optional: when it is absent the placeholders
+// below are used, which is enough for the emulator-based dev/test workflow.
+
+export interface FirebaseConfig {
   apiKey: string;
   authDomain: string;
   projectId: string;
@@ -8,21 +17,31 @@ interface FirebaseConfig {
   measurementId?: string;
 }
 
-export const STAGING_FIREBASE_CONFIG: FirebaseConfig = {
-  apiKey: 'AIzaSyBk96Lx1weQcOliPZfc3w2aw1Az8n16E8o',
-  authDomain: 'igbo-api-staging-99a67.firebaseapp.com',
-  projectId: 'igbo-api-staging-99a67',
-  storageBucket: 'igbo-api-staging-99a67.appspot.com',
-  messagingSenderId: '225886570045',
-  appId: '1:225886570045:web:06ec83640f8868f5a04c54',
+const local: Partial<{
+  STAGING_FIREBASE_CONFIG: FirebaseConfig,
+  PRODUCTION_FIREBASE_CONFIG: FirebaseConfig,
+}> = (() => {
+  try {
+    return require('./firebaseConfigs.local');
+  } catch {
+    return {};
+  }
+})();
+
+export const STAGING_FIREBASE_CONFIG: FirebaseConfig = local.STAGING_FIREBASE_CONFIG ?? {
+  apiKey: 'your-staging-api-key',
+  authDomain: 'your-staging-project.firebaseapp.com',
+  projectId: 'your-staging-project',
+  storageBucket: 'your-staging-project.appspot.com',
+  messagingSenderId: 'your-staging-sender-id',
+  appId: 'your-staging-app-id',
 };
 
-export const PRODUCTION_FIREBASE_CONFIG: FirebaseConfig = {
-  apiKey: 'AIzaSyBDXPLmvu7YEagwdgp_W4uoZhCglbXrG6M',
-  authDomain: 'igbo-api-bb22d.firebaseapp.com',
-  projectId: 'igbo-api-bb22d',
-  storageBucket: 'igbo-api-bb22d.appspot.com',
-  messagingSenderId: '299917108135',
-  appId: '1:299917108135:web:e5053fceeba3155b624c82',
-  measurementId: 'G-YGGV667F2H',
+export const PRODUCTION_FIREBASE_CONFIG: FirebaseConfig = local.PRODUCTION_FIREBASE_CONFIG ?? {
+  apiKey: 'your-production-api-key',
+  authDomain: 'your-production-project.firebaseapp.com',
+  projectId: 'your-production-project',
+  storageBucket: 'your-production-project.appspot.com',
+  messagingSenderId: 'your-production-sender-id',
+  appId: 'your-production-app-id',
 };
